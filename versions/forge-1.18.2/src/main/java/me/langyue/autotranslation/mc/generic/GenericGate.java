@@ -25,6 +25,7 @@ public final class GenericGate {
             "dev.ftb.mods.ftblibrary.",
             "dev.ftb.mods.ftbquests.",
             "vazkii.patchouli.client.book.gui.",
+            "com.klikli_dev.modonomicon.client.gui.book.",
             "me.shedaniel.clothconfig2.",
             "me.langyue.autotranslation."
     };

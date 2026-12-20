@@ -6,6 +6,7 @@ import me.langyue.autotranslation.config.Config;
 import me.langyue.autotranslation.core.glossary.GameLanguageIndex;
 import me.langyue.autotranslation.resource.ResourceManager;
 import me.langyue.autotranslation.tr.TranslationRuntime;
+import me.langyue.autotranslation.mc.modonomicon.ModonomiconPage;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
@@ -167,6 +168,7 @@ public class ClientLanguageMixin {
         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
         if (mc == null || mc.getOverlay() != null) return;
         if (!autoTranslation$unknownKeys.contains(string) && !TranslatorHelper.hasCache(string)) return;
+        if (ModonomiconPage.isSourceKey(string)) return;
         String returnValue = cir.getReturnValue();
         if (string.equals(returnValue) && autoTranslation$idPattern.matcher(string).matches()) {
             // TODO 记录这种英文语言文件里都没有的 key

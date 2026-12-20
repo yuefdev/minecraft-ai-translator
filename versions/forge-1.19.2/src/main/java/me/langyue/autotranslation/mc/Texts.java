@@ -14,6 +14,14 @@ public final class Texts {
         return Component.literal(text);
     }
 
+    /** Modonomicon stores Markdown text nodes as argument-free translation keys. */
+    public static String bookKey(Component component) {
+        if (component.getContents() instanceof TranslatableContents text && text.getArgs().length == 0) {
+            return text.getKey();
+        }
+        return null;
+    }
+
     /** A plain text or a translatable component (no children, no nested arguments to preserve). */
     public static boolean isSimple(Component component) {
         return component.getContents() instanceof LiteralContents || component.getContents() instanceof TranslatableContents;

@@ -1,6 +1,7 @@
 package me.langyue.autotranslation.mc.mixin.generic;
 
 import me.langyue.autotranslation.mc.generic.GenericLanguage;
+import me.langyue.autotranslation.mc.modonomicon.ModonomiconPage;
 import net.minecraft.client.resources.language.ClientLanguage;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +15,7 @@ public abstract class ClientLanguageMixin {
     private void at$translate(String key, String defaultValue, CallbackInfoReturnable<String> cir) {
         String value = cir.getReturnValue();
         if (value == null || value.equals(key) || value.equals(defaultValue)) return; // key without a value: nothing to translate
+        if (ModonomiconPage.isSourceKey(key)) return;
         String translated = GenericLanguage.translate(key, value);
         if (translated != null) cir.setReturnValue(translated);
     }

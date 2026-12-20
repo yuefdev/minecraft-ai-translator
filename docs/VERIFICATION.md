@@ -3,6 +3,20 @@
 Bu dosya, hangi desteğin **gerçekten çalıştırılarak sınandığını**, hangisinin yalnızca derlendiğini ve hangisinin hiç
 sınanmadığını ayırır. Sınanmayan hiçbir şey "doğrulanmış" olarak listelenmez.
 
+## Modonomicon ve Ice and Fire: New Dragons
+
+Forge 1.20.1 üzerinde Modonomicon 1.79.3 ve Ice and Fire: New Dragons 2.0.0 (CurseForge dosya 10355890),
+NeoForge 1.21.1 üzerinde Modonomicon 1.123.0 ile istemci testleri geçti. İki istemci ek modlar olmadan da sınandı.
+
+- Modonomicon testi gerçek `BookTextHolder` ve `RenderedBookTextHolder` sınıflarına Markdown işleyicisinin
+  ürettiği türden örnek metin düğümleri verir. Yerel test sunucusundan gelen yanıtla sayfa güncellenir.
+  Bağlantı stili, kelimeler arası boşluklar, önbellek ve özgün kaynağın korunması denetlenir.
+- New Dragons için test profilinde eklenti dili Japoncaydı. `item.taiyouotataeyo.dragon_shield` anahtarı
+  genel çeviri kapalıyken `ドラゴンシールド`, açıkken `Dragon Shield` verdi. Minecraft dili Türkçeye
+  geçince aynı anahtar yerel çeviri sunucusundan gelen yanıtı gösterdi.
+- Canlı Google testi bu istemci testlerinden ayrı çalışır. Gerçek kitapların görsel sayfa düzeni,
+  bütün ejderha içerikleri ve diğer sürümlerdeki oyun içi davranış bu kontrollerin kapsamı dışındadır.
+
 ## Nasıl sınandı
 
 1. **Birim testleri (`core/`)** – Minecraft'tan bağımsız çeviri motoru: maskeleme (`%s`, `%d`, `{name}`, `§` renk

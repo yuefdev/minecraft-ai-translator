@@ -8,9 +8,12 @@ import me.langyue.autotranslation.AutoTranslation;
 import me.langyue.autotranslation.core.util.Secret;
 import me.langyue.autotranslation.tr.Integrations;
 import me.langyue.autotranslation.tr.TranslationRuntime;
+import me.langyue.autotranslation.mc.modonomicon.SmokeModonomicon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -128,6 +131,20 @@ public final class SmokeTest {
         settings.model = "smoke-model";
         settings.requestsPerMinute = 6000;
         AutoTranslation.CONFIG.translator = "OpenAI";
+        if (TranslationRuntime.isModLoaded("taiyouotataeyo") && AutoTranslation.getLanguage().equals("en_us")) {
+            String key = "item.taiyouotataeyo.dragon_shield";
+            var language = net.minecraft.locale.Language.getInstance();
+            String english = language.getOrDefault(key);
+            settings.translateGeneric = false;
+            String own;
+            try {
+                own = language.getOrDefault(key);
+            } finally {
+                settings.translateGeneric = true;
+            }
+            check("new dragons: game English is available without a provider", "Dragon Shield".equals(english),
+                    "enabled=" + english + " disabled=" + own);
+        }
         minecraft.options.languageCode = "tr_tr";
         TranslationRuntime.setApiKey(Secret.of("sk-smoke-test-0123456789"));
         TranslationRuntime.applyConfig();
@@ -135,6 +152,12 @@ public final class SmokeTest {
 
         checkMixinsApplied();
         checkGenericTranslation(minecraft);
+        if (TranslationRuntime.isModLoaded("modonomicon")) {
+            String name = "modonomicon: translated body, link style, cached view and intact Markdown source";
+            var probe = SmokeModonomicon.probe(Component::translatable,
+                    Style.EMPTY.withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, "3")));
+            WAITING.add(new Pending(name, probe, 900, () -> check(name, false, "page did not refresh")));
+        }
         for (Integrations.SmokeCheck optional : Integrations.smokeChecks()) {
             checkOptionalMod(optional.modId(), optional.probeClass(), optional.functional());
         }
@@ -159,6 +182,13 @@ public final class SmokeTest {
         minecraft.getLanguageManager().setSelected("tr_tr");
         minecraft.options.languageCode = "tr_tr";
         minecraft.reloadResourcePacks().thenRun(() -> reloaded[0] = true);
+        if (TranslationRuntime.isModLoaded("taiyouotataeyo")) {
+            String key = "item.taiyouotataeyo.dragon_shield";
+            String name = "new dragons: private dictionary delegates to translated game text";
+            WAITING.add(new Pending(name, () -> reloaded[0]
+                    && net.minecraft.locale.Language.getInstance().getOrDefault(key).startsWith("TR| Dragon Shield"),
+                    900, () -> check(name, false, net.minecraft.locale.Language.getInstance().getOrDefault(key))));
+        }
         WAITING.add(new Pending("generic: resources reloaded with Turkish selected", () -> reloaded[0], 2400,
                 () -> check("generic: resources reloaded with Turkish selected", false, "the reload did not finish")));
         WAITING.add(new Pending("generic: language-file text of a mod without a Turkish file is translated (I18n.get)",

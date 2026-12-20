@@ -41,6 +41,7 @@ sourceSets {
         java {
             // the version independent engine is shared by every Minecraft version
             srcDir "../../core/src/main/java"
+            srcDir "../modonomicon-common/src/main/java"
             srcDir "$shared/src/main/java"
             srcDir "../fabric-common/src/main/java"
             exclude "me/langyue/autotranslation/mc/AutoTranslationMod.java"

@@ -1,3 +1,9 @@
+# V1.6.1-beta.1
+
+- Modonomicon sayfalarının içeriği artık bağlantıları, biçimi ve boşlukları korunarak çevriliyor. Çeviri gelince açık sayfa güncelleniyor.
+- Forge 1.20.1 üzerinde Ice and Fire: New Dragons, genel çeviri açıkken Minecraft'ın dilini kullanıyor. Kaynak paketleri öncelikli. İngilizce için internet gerekmiyor.
+- Kitap sayfaları okundukça çevriliyor. Aynı sayfada tekrarlanan metinler bir kez gönderiliyor ve değişmeyen sayfalar önbellekten gösteriliyor.
+
 # V1.6.0 (Öncelikli çoklu iş parçacığı, tüm diller için dil algılama ve modpaketi kararlılığı)
 
 - NeoForge 26.1.2 / erken yüklenen ortamlar: mod kurulumu `Minecraft` nesnesinden önce çalıştığında hedef dilin `"en_us"` olarak kalıp önbelleğe `"l": "en_us"` yazması ve FTB Quests çevirilerinin başlamaması düzeltildi (`ensureLanguageSynced` + `"en_us"` koruması).

@@ -37,6 +37,7 @@ sourceSets {
     main {
         // the version independent engine is shared by every Minecraft version
         java.srcDir "../../core/src/main/java"
+        java.srcDir "../modonomicon-common/src/main/java"
         resources.srcDir "../../core/src/main/resources"
     }
 }

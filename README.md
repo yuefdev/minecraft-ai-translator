@@ -60,8 +60,8 @@ that loses any of them is rejected.
   the key.
 - **Translates every mod, automatically.** Language files of mods that have no file for your language, plus
   English text hard-coded into their screens. No mod list to maintain.
-- **Quests and books.** FTB Quests (titles, subtitles, descriptions, tasks, rewards), Patchouli books, and
-  BetterQuesting on 1.12.2.
+- **Quests and books.** FTB Quests (titles, subtitles, descriptions, tasks, rewards), Patchouli books,
+  Modonomicon pages and BetterQuesting on 1.12.2.
 - **Does not touch your data.** Translation happens when text is drawn. Quest IDs, conditions, rewards, commands
   and progress stay as they are.
 - **Persistent offline cache.** Each text is translated once. After that it works without internet.
@@ -97,6 +97,14 @@ that loses any of them is rejected.
 Every version builds in CI and is started in a real Minecraft client with and without the optional mods. See
 [what is and is not verified](docs/VERIFICATION.md) (Turkish). The Fabric builds share their code with the Forge/NeoForge
 build of the same Minecraft version. There is no Fabric build for 1.12.2.
+
+### Book and language compatibility
+
+- **Modonomicon** uses the book translation setting on Minecraft 1.18.2, 1.19.2, 1.20.1, 1.21.1 and 26.1.2.
+  Leave the page open while the text translates. Links and formatting stay attached to the text.
+- **Ice and Fire: New Dragons** on Forge 1.20.1 follows Minecraft’s language when automatic translation and
+  generic translation are enabled. Minecraft’s own translations and resource packs take priority over the
+  add-on’s private dictionary. English uses the bundled text without a network request.
 
 ## Install
 

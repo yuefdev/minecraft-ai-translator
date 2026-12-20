@@ -20,6 +20,7 @@ public final class OptionalModsMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.contains(".mixin.modonomicon.")) return isModPresent("modonomicon");
         if (mixinClassName.contains(".mixin.ftb.")) return isModPresent("ftbquests");
         if (mixinClassName.contains(".mixin.patchouli.")) return isModPresent("patchouli");
         return true;

@@ -62,7 +62,7 @@ public class Config implements ConfigData {
         @Comment("FTB Quests görev, bölüm, hedef ve ödül metinlerini çevir")
         public boolean translateQuests = true;
 
-        @Comment("Patchouli rehber kitaplarını çevir")
+        @Comment("Patchouli ve Modonomicon rehber kitaplarını çevir")
         public boolean translateBooks = true;
 
         @Comment("Dil dosyası anahtarlarını, eşya açıklamalarını ve mod arayüz metinlerini çevir")

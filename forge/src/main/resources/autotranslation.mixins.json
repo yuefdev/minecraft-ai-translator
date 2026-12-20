@@ -6,6 +6,7 @@
   "mixins": [],
   "client": [
     "GameRendererMixin",
+    "compat.newdragons.ModLanguageMixin",
     "compat.ftbquests.ChapterButtonMixin",
     "compat.ftbquests.QuestMixin",
     "compat.ftbquests.QuestObjectBaseMixin",

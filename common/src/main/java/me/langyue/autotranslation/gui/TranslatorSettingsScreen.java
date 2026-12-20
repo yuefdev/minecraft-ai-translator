@@ -401,6 +401,9 @@ public class TranslatorSettingsScreen extends Screen {
         Set<String> hooks = TranslationRuntime.hooksSeen();
         lines.add(Component.translatable("autotranslation.gui.status.ftb", integrationState("ftbquests", hooks)));
         lines.add(Component.translatable("autotranslation.gui.status.patchouli", integrationState("patchouli", hooks)));
+        if (TranslationRuntime.isModLoaded("modonomicon")) {
+            lines.add(Component.translatable("autotranslation.gui.status.modonomicon", integrationState("modonomicon", hooks)));
+        }
         int y = 54;
         for (Component line : lines) {
             graphics.drawString(this.font, line, left, y, 0xE0E0E0);

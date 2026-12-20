@@ -6,6 +6,8 @@
   "mixins": [],
   "client": [
     "generic.ClientLanguageMixin",
+    "modonomicon.BookTextHolderMixin",
+    "modonomicon.RenderedBookTextHolderMixin",
     "generic.MutableComponentMixin",
     "generic.TranslatableContentsMixin",
     "ftb.ChapterButtonMixin",

@@ -18,6 +18,8 @@ dependencies {
 sourceSets {
     main {
         java.srcDir "../core/src/main/java"
+        java.srcDir "../versions/modonomicon-common/src/main/java"
+        java.exclude "me/langyue/autotranslation/mc/mixin/**" // 1.20.1 has its own translation runtime
         resources.srcDir "../core/src/main/resources"
     }
 }

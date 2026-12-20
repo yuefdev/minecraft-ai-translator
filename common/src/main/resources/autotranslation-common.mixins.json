@@ -21,6 +21,8 @@
     "ScreenMixin",
     "TooltipMixin",
     "TranslatableContentsMixin",
+    "compat.modonomicon.BookTextHolderMixin",
+    "compat.modonomicon.RenderedBookTextHolderMixin",
     "compat.patchouli.SpanMixin",
     "compat.patchouli.WordMixin"
   ],

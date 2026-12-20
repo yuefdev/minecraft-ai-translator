@@ -9,6 +9,10 @@ import me.langyue.autotranslation.core.util.CoreLog;
 import me.langyue.autotranslation.core.util.Secret;
 import me.langyue.autotranslation.engine.Engine;
 import me.langyue.autotranslation.engine.EngineSettings;
+import me.langyue.autotranslation.mc.modonomicon.SmokeModonomicon;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 
@@ -97,6 +101,12 @@ public final class SmokeTest {
                 () -> "no translation; last error: " + Engine.get().service().stats().lastError());
 
         checkGeneric(minecraft);
+        if (engine.isModLoaded("modonomicon")) {
+            String name = "modonomicon: translated body, link style, cached view and intact Markdown source";
+            var probe = SmokeModonomicon.probe(Component::translatable,
+                    Style.EMPTY.withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, "3")));
+            REPORT.waitFor(name, probe, 600, () -> "page did not refresh");
+        }
         checkOptional(engine, "ftbquests", "dev.ftb.mods.ftbquests.quest.QuestObjectBase", 0);
         checkOptional(engine, "patchouli", "vazkii.patchouli.client.book.BookPage", 1);
     }

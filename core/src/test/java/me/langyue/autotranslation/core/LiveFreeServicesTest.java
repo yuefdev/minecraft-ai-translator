@@ -34,6 +34,8 @@ class LiveFreeServicesTest {
             {"ftbquests", "Collect 16 §6Iron Ingots§r and bring them back to the village."},
             {"ftbquests", "Craft your first pickaxe. You will need it to mine stone."},
             {"patchouli", "Smelt the ore in a $(item)Furnace$() to get ingots. See $(l:basics/smelting)smelting$() for more."},
+            {"modonomicon", "Open the book and read the first chapter."},
+            {"taiyouotataeyo", "Dragon Shield"},
             {"game", "Right-click to open the backpack"},
             {"game", "Energy: %s / %s FE"},
             {"game", "Shift-click to see more information"},
@@ -54,6 +56,7 @@ class LiveFreeServicesTest {
             List<CompletableFuture<Types.Result>> results = new ArrayList<>();
             for (int i = 0; i < SAMPLES.length; i++) {
                 MaskProfile profile = SAMPLES[i][0].equals("patchouli") ? MaskProfile.PATCHOULI
+                        : SAMPLES[i][0].equals("modonomicon") ? MaskProfile.COMPONENT
                         : SAMPLES[i][0].equals("ftbquests") ? MaskProfile.FTB_RICH : MaskProfile.PLAIN;
                 CompletableFuture<Types.Result> done = new CompletableFuture<>();
                 Types.Result first = service.lookup(new Types.TextRequest(List.of(Types.Segment.plain(SAMPLES[i][1])),
@@ -67,6 +70,11 @@ class LiveFreeServicesTest {
                 var t = r.segments().get(0).translation();
                 System.out.println("LIVE | " + SAMPLES[i][1]);
                 System.out.println("  -> | " + (t == null ? "(kept in English: " + r.detail() + ")" : t.text()));
+                if (SAMPLES[i][0].equals("modonomicon") || SAMPLES[i][0].equals("taiyouotataeyo")) {
+                    assertNotNull(t, SAMPLES[i][0] + ": " + r.detail());
+                    assertNotEquals(SAMPLES[i][1], t.text());
+                    assertFalse(t.text().contains("?"), "Unexpected character substitution in " + SAMPLES[i][0]);
+                }
                 if (t != null) translated++;
             }
             System.out.println("LIVE | provider calls: " + service.stats().providerCalls() + ", last error: " + service.stats().lastError());

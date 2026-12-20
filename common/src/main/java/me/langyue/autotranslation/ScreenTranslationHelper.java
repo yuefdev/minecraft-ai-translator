@@ -58,6 +58,7 @@ public class ScreenTranslationHelper {
         add("me.langyue.autotranslation.gui.");
         // dedicated integration translates these before layout; generic screen translation would double-translate
         add("vazkii.patchouli.client.book.gui.");
+        add("com.klikli_dev.modonomicon.client.gui.book.");
     }};
 
     private static boolean needSave = false;

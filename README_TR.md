@@ -59,7 +59,7 @@ Bunlardan birini bozan çeviri reddedilir.
 - **Her modu kendiliğinden çevirir.** Senin dilinde dosyası olmayan modların dil dosyaları ve ekranlara koda gömülü
   İngilizce yazılar. Güncel tutulacak bir mod listesi yok.
 - **Görevler ve kitaplar.** FTB Quests (başlıklar, alt başlıklar, açıklamalar, hedefler, ödüller), Patchouli
-  kitapları ve 1.12.2'de BetterQuesting.
+  kitapları, Modonomicon sayfaları ve 1.12.2'de BetterQuesting.
 - **Oyun verine dokunmaz.** Çeviri yazı ekrana çizilirken yapılır. Görev kimlikleri, koşullar, ödüller, komutlar ve
   ilerleme olduğu gibi kalır.
 - **Kalıcı, çevrimdışı önbellek.** Her yazı bir kez çevrilir, sonra internetsiz de çalışır.
@@ -95,6 +95,14 @@ Bunlardan birini bozan çeviri reddedilir.
 Her sürüm CI'da derlenir ve gerçek bir Minecraft istemcisinde, isteğe bağlı modlarla ve onlarsız açılır.
 Neyin sınandığı ve neyin sınanmadığı: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Fabric sürümleri, aynı Minecraft
 sürümünün Forge/NeoForge koduyla ortak çalışır. 1.12.2 için Fabric sürümü yoktur.
+
+### Kitap ve dil uyumluluğu
+
+- **Modonomicon** kitap çevirisi ayarını kullanır. Minecraft 1.18.2, 1.19.2, 1.20.1, 1.21.1 ve 26.1.2 sürümlerinde
+  sayfa açıkken metin güncellenir. Bağlantılar ve biçimlendirme korunur.
+- **Ice and Fire: New Dragons** Forge 1.20.1 sürümünde otomatik çeviri ve genel çeviri açıkken Minecraft’ın
+  dilini izler. Oyunun ve kaynak paketlerinin çevirileri önceliklidir. İngilizce oynarken eklentinin
+  İngilizce metni ağ isteği olmadan gösterilir.
 
 ## Kurulum
 
