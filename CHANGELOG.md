@@ -1,4 +1,4 @@
-# V1.6.1-beta.1
+# V1.6.1
 
 - Modonomicon sayfalarının içeriği artık bağlantıları, biçimi ve boşlukları korunarak çevriliyor. Çeviri gelince açık sayfa güncelleniyor.
 - Forge 1.20.1 üzerinde Ice and Fire: New Dragons, genel çeviri açıkken Minecraft'ın dilini kullanıyor. Kaynak paketleri öncelikli. İngilizce için internet gerekmiyor.

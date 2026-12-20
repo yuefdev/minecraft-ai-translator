@@ -1,4 +1,4 @@
-# V1.6.1-beta.1
+# V1.6.1
 
 - Modonomicon now translates the text inside book pages while keeping link actions, formatting and spacing intact. Pages update as translations arrive.
 - On Forge 1.20.1, Ice and Fire: New Dragons now follows Minecraft's language when generic translation is enabled. Resource packs take priority. English works offline.
